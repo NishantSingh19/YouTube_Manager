@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}YouTube Manager | Add Videos{% endblock%}
+{% block content %}
+<main class="main">
+  <h2 class="h2">😀 You're working on adding videos</h2>
+  <form action="/add" method="POST" class="video_details">
+    <img src="./static/images/{{choice}}" alt="img" />
+    <label for="title">Title</label>
+    <input type="text" name="title" id="title" required placeholder="Title" />
+    <label for="description">Description</label>
+    <input
+      type="text"
+      name="description"
+      id="description"
+      required
+      placeholder="Description"
+    />
+    <button type="submit" class="add_submit">Submit</button>
+  </form>
+</main>
+{% endblock content %}

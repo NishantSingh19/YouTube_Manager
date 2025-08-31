@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}YouTube Manager{% endblock%}</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{url_for('static', filename=
+    "css/style.css")}}">
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="logo"><i class="fa-brands fa-youtube"></i> Manager</div>
+      <div class="links">
+        <a href="/" rel="noopener noreferrer"
+          ><i class="fa-solid fa-house"></i>Home</a
+        >
+        <a href="/show" target="_blank" rel="noopener noreferrer"
+          ><i class="fa-solid fa-play"></i>Videos</a
+        >
+      </div>
+    </nav>
+    {% block content %}
+    <main class="main">
+      <div class="container">
+        <h2>Welcome to <span>YouTube</span> Manager</h2>
+        <p class="message">What's the plan for today?</p>
+      </div>
+      <form action="/" method="POST">
+        <div class="components">
+          <div class="add">
+            <a href="/add" rel="noopener noreferrer"
+              ><span><i class="fa-solid fa-circle-plus"></i></span
+              ><span class="text">Add Videos</span>
+              <p class="para">Do you want to add videos?</p></a
+            >
+          </div>
+          <div class="update">
+            <a href="/update" rel="noopener noreferrer"
+              ><span><i class="fa-solid fa-arrows-rotate"></i></span
+              ><span class="text">Update Videos</span>
+              <p class="para">Make changes in uploaded videos.</p></a
+            >
+          </div>
+          <div class="delete">
+            <a href="/delete" rel="noopener noreferrer"
+              ><span><i class="fa-solid fa-trash"></i></span
+              ><span class="text">Delete Videos</span>
+              <p class="para">Do you want to delete videos?</p></a
+            >
+          </div>
+          <div class="show">
+            <a href="/show" rel="noopener noreferrer"
+              ><span><i class="fa-solid fa-eye"></i></span
+              ><span class="text">Show All Videos</span>
+              <p class="para">See all recent videos.</p></a
+            >
+          </div>
+        </div>
+      </form>
+    </main>
+    {% endblock content %}
+  </body>
+</html>

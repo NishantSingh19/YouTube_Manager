@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}YouTube Manager | Update Videos{% endblock%}
+{% block content %}
+<main class="main2">
+  <h2 class="h2">{{h2}}</h2>
+  {% for video,img in videos %}
+  <form action="/show" method="POST" class="listed_details">
+    <img src="./static/images/{{img}}" alt="img" />
+    <p class="title">
+      <strong>Title: </strong>
+      <span> {{video[1]}}</span>
+    </p>
+    <hr />
+    <p class="description">
+      <strong>Description: </strong>
+      <span>{{video[2]}}</span>
+    </p>
+    <p class="duration">
+      <span>{{video[3]}}</span>
+    </p>
+    <div class="buttons">
+      <a class="edit_button" href="/update/{{video[0]}}">
+        <i class="fa-solid fa-pencil"></i> Edit</a
+      >
+    </div>
+  </form>
+  {% endfor %}
+</main>
+{% endblock content %}
